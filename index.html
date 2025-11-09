@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulost - Modulární Herní Příslušenství</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #0a0a0a;
+        }
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            padding: 150px 2rem 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.05"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section {
+            padding: 80px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .intro {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 4rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.9;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00ff88;
+            display: block;
+        }
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.15);
+        }
+        .feature-icon {
+            font-size: 4rem;
+            color: #00ff88;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: white;
+        }
+        .feature-card p {
+            color: #e0e0e0;
+            opacity: 0.8;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ff88;
+        }
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .product-old-price {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 1rem;
+        }
+        .product-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .product-button:hover {
+            transform: scale(1.05);
+        }
+        .newsletter {
+            background: linear-gradient(135deg, #00ff88 0%, #00b8ff 100%);
+            color: #000;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+        }
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .newsletter form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            gap: 1rem;
+        }
+        .newsletter input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        .newsletter button {
+            padding: 1rem 2rem;
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .newsletter button:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        footer {
+            background: #000;
+            color: #666;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .newsletter form {
+                flex-direction: column;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Modulost</div>
+            <ul class="nav-links">
+                <li><a href="#uvod">Úvod</a></li>
+                <li><a href="#moduly">Moduly</a></li>
+                <li><a href="#sady">Sady</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stream Smarter, Engage Harder!</h1>
+            <p class="subtitle">Posuňte své streamy na profesionální úroveň s intuitivním ovládáním scén, dynamickým mixováním audia a real-time insights o výkonu. Udržujte své publikum zapojené napříč všemi platformami při dodávání bezchybně kvalitního obsahu.</p>
+            <a href="#moduly" class="cta-button">Objevte Moduly</a>
+        </div>
+    </section>
+
+    <section id="uvod" class="section">
+        <div class="intro">
+            <h2>Postaveno s Vášní</h2>
+            <p>Projekt Modulost vznikl jako odpověď na mezeru na trhu v herním příslušenství, které buď není cenově dostupné nebo mu chybí kvalita. Vybavení jako makro klávesnice, ovládací moduly pro audio, přídavné displeje pro zobrazení důležitých informací atd. a to vše propojené přes centrální modul, zajišťující komunikaci s PC a napájení.</p>
+            <p>Tento modulární systém vede k možnosti maximálního přizpůsobení pracovního nebo herního prostředí uživatele, zároveň klade důraz na možnost vylepšení, vlastních úprav a i komunitních návrhů. Je ale důležité vyzdvihnout, že i přes velkou možnost personalizace se jedná o plug and play systém, široká škála úprav se pak bude dát uplatnit skrze aplikaci.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">~5000</span>
+                <span class="stat-label">Komunita na Discord</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">€396,502</span>
+                <span class="stat-label">Vybráno od 1,010 backerů na Kickstarter & Indiegogo</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">🌍</span>
+                <span class="stat-label">Doručení po celém světě</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">SDK</span>
+                <span class="stat-label">Platforma pro plug-iny & integrace</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="moduly" class="section">
+        <h2>Více Funkcí pro Vylepšení Vašeho Ovládání</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hub"></i></div>
+                <h3>1. Hub</h3>
+                <p>Propojení s PC skrze USB-C. Zajišťuje napájení a komunikaci s PC. Centrální stanice pro správu všech vašich platforem.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-keyboard"></i></div>
+                <h3>2. Makro Klávesnice</h3>
+                <p>Modul s několika programovatelnými tlačítky, podsvícenými programovatelnými OLED displeji, pro rychlou a jasnou orientaci a možnost customizace. Ovládejte OBS s dedikovanými hardware tlačítky.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                <h3>3. Audio Ovládací Panel</h3>
+                <p>Obsahuje fyzické ovládání pro rychlé a přesné ovládání hlasitosti. Perfektně mixujte audio streamu s real-time kontrolou úrovní.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tv"></i></div>
+                <h3>4. Mini Displeje</h3>
+                <p>Slouží pro zobrazení důležitých systémových informací, po případě s možností úprav podle preferencí uživatele. Sledujte zdraví streamu s real-time metrikami.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>5. Další Prvky</h3>
+                <p>Další prvky budou moct vznikat i na základě feedbacku od uživatelů. Integrace s populárními appkami a voice control pro okamžité spouštění efektů.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sady" class="section">
+        <h2>Udělejte Si To Podle Sebe</h2>
+        <p style="text-align: center; font-size: 1.2rem; opacity: 0.9; margin-bottom: 3rem;">Začněte s jedním modulem nebo si sestavte svůj vysněný setup hned. Každý kus se bezproblémově spojuje a vytváří pracovní prostor, který je jedinečně váš.</p>
+        <div class="products">
+            <div class="product-card">
+                <h3>Entry: One Touch Solo</h3>
+                <p>Začněte své dobrodružství - získejte One Touch modul a přidejte více kdykoli!</p>
+                <div class="product-price">$176.00</div>
+                <div class="product-old-price">$200.00</div>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Nejnižší cena z posledních 30 dní: 149 EUR</p>
+                <a href="#" class="product-button">Koupit</a>
+            </div>
+            <div class="product-card">
+                <h3>Bestseller: One Touch + 2 moduly</h3>
+                <p>Bestseller! Perfektní sada k automatizaci vaší denní rutiny.</p>
+                <div class="product-price">$412.00</div>
+                <div class="product-old-price">$528.00</div>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Nejnižší cena z posledních 30 dní: 447 EUR</p>
+                <a href="#" class="product-button">Koupit</a>
+            </div>
+            <div class="product-card">
+                <h3>High Value: One Touch + 4 moduly</h3>
+                <p>High Value zde! Perfektní pro streamery, hudební tvůrce nebo kohokoli, kdo potřebuje více!</p>
+                <div class="product-price">$649.00</div>
+                <div class="product-old-price">$856.00</div>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Nejnižší cena z posledních 30 dní: 725 EUR</p>
+                <a href="#" class="product-button">Koupit</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="cta-button" style="background: rgba(0,0,0,0.5); color: white; box-shadow: none;">Vytvořte Svoji Sadu</a>
+        </div>
+    </section>
+
+    <section id="newsletter" class="section">
+        <div class="newsletter">
+            <h2>Přidejte se k Newsletteru Modulost</h2>
+            <p>Nezmeškejte dodávky - přihlaste se nyní!</p>
+            <form style="max-width: 500px; margin: 0 auto;">
+                <div style="display: flex; gap: 1rem;">
+                    <input type="email" placeholder="Váš email" required>
+                    <button type="submit">Přihlásit se</button>
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">Osobní údaje spravuje MODUE Sp. z o.o., Wrocław, Polsko. Přečtěte si naše Podmínky a Zásady ochrany soukromí.</p>
+                <p style="font-size: 0.8rem; opacity: 0.8;">Kliknutím na „přihlásit se“ souhlasím s odběrem newsletteru pro přijímání marketingových informací o akcích, slevových kódech a nejnovějších produktech. Vím, že mohu souhlas kdykoli odvolat.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Modulost. Všechna práva vyhrazena. | <a href="#uvod" style="color: #00ff88;">Zpět nahoru</a></p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Děkujeme za přihlášení k newsletteru!');
+            this.reset();
+        });
+
+        // Product buttons
+        document.querySelectorAll('.product-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Přidáno do košíku! (Demo)');
+            });
+        });
+    </script>
+</body>
+</html>
